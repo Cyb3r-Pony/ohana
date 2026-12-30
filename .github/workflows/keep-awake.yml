@@ -1,0 +1,18 @@
+# Free Supabase projects pause when nobody uses them. This asks the database one
+# harmless question every two days. The key is the public one, the same as in the page.
+name: Keep database awake
+on:
+  schedule:
+    - cron: "17 6 */2 * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: >
+          curl --fail --silent --show-error --retry 3
+          -H "apikey: sb_publishable_vdfmmycBEXWeKaePu8h5Ig_ipQET3G_"
+          -H "Content-Type: application/json"
+          -d '{"p_code":"keep-awake"}'
+          "https://hzhdkvovydyzlkpgduwc.supabase.co/rest/v1/rpc/get_invite"
